@@ -25,15 +25,74 @@ footer{margin-top:32px;color:#596260;font-size:13px}#shade{position:fixed;inset:
 @media(max-width:991px){
 #main{padding:76px 18px 36px}.mobilemenu{top:10px;left:14px;border:1px solid #ddd;font-size:16px;min-height:44px;padding:8px 15px}#sidebar{height:100dvh;max-width:90vw;overscroll-behavior:contain;visibility:hidden}#sidebar.open{visibility:visible}#profile{padding:56px 10px 16px}.profile-img{width:74px;height:74px;margin-bottom:8px}#navigation{padding:6px 0}#navigation li a{padding:11px 18px}.pageheader{margin-bottom:22px}.pageheader .title{font-size:23px;padding-left:12px}.content-box{padding:18px}.bio-photo{max-width:330px;max-height:310px}.info-box{max-width:490px;margin:16px auto}.gallery-item .overlay{height:42px}.gallery-item .text{width:100%;font-size:12px}.pub-info a{display:inline-block;padding:9px 3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--ink:#182d2c;--green:#00744e;--line:#dce6e2}
+body{background:#f5f8f7;color:#40504f;font:16px/1.68 Roboto,"Segoe UI",Arial,sans-serif}
+#sidebar{background:#192224;box-shadow:none;scrollbar-width:thin;scrollbar-color:#455353 transparent}
+#profile{background:#141c1e;border-color:#34403f;padding:30px 12px 24px}
+.avatar{display:block;margin:0 auto 16px;overflow:hidden;width:98px;height:98px;border:3px solid #39c594;border-radius:50%}
+.avatar img{width:100%;height:100%;border:0;border-radius:0;transform:scale(2.55);transform-origin:68% 12%}
+#profile .title h3{color:#d2dddb}#profile .title h4{color:#aabdb8;margin-top:6px;font-size:13px}
+#navigation{padding:14px 0}#navigation li a{padding:12px 23px;color:#c0cecb;font-weight:500;font-size:15px}
+#navigation li a.active,#navigation li a:hover{background:#213b37;border-color:#3bd39c;color:white}
+#navigation i{color:#9bb6af}#navigation a.active i{color:#4ce1ac}
+#navigation .external a{color:#70e3b9}
+.social-icons{border-color:#33413f;padding:12px 0}.social-icons a{width:40px;line-height:42px;margin:0;color:#d2dfdb}
+#main{padding:clamp(30px,4vw,72px)}.page-section,footer{max-width:1120px;margin-inline:auto}
+.pageheader{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:30px}
+.pageheader .title{font-size:clamp(25px,2.3vw,34px);letter-spacing:-.025em;text-transform:none;color:var(--ink);border-width:5px;padding-left:15px}
+#main h3,#main h4{color:var(--ink);line-height:1.3;font-weight:600}
+#main h3{font-size:22px;letter-spacing:-.015em}
+#main .kicker,.info-box h4,.eyebrow,.card-number{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--green);text-transform:uppercase;margin:0 0 10px}
+#main .lead-text{font-size:clamp(24px,2.2vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.22;color:var(--ink);text-wrap:balance}
+.bio-text{color:inherit}.bio-photo{border-radius:10px;margin:0;max-height:none}.photo-caption{letter-spacing:.02em;text-transform:none;font-size:14px;color:#465b56;margin:10px 0}
+.content-box,.info-box,.interest-card,.card,.recognition>div,.award-list article,.contact-card{border-radius:10px;background:white;border:1px solid var(--line);box-shadow:0 3px 12px #1f483809}
+.info-box{padding:20px}.info-list{font-size:14px}.info-list li{color:#455652}
+#main .action{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px;min-height:44px;border-radius:6px;border:1px solid #b6cec4;background:white;font-size:14px;text-decoration:none}
+#main .primary{background:var(--green);border-color:var(--green);color:white}
+#main .action:hover{box-shadow:0 0 0 3px #009e6026}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.timeline-section{border-top:1px solid var(--line);padding-top:8px;margin-top:30px}
+.timeline-list{margin:22px 0 0 6px}.timeline-list li{margin:0;padding:0 0 23px 21px;border-color:#badacc}.timeline-list li:before{top:5px;border-color:var(--green);width:12px;height:12px;left:-7px}
+.timeline-list .date{color:var(--green);font-size:13px;margin-bottom:2px}.timeline-list .event{font-size:15px;color:#40504f}
+.cards,.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.interest-card,.recognition>div,.award-list article,.contact-card{background:#f7faf9;box-shadow:none}
+.card a{margin-right:8px}.card .card-number{font-size:11px}.project-subtitle{font-weight:500}.skill-grid h3,.award-list h3{font-size:18px!important}
+.job-date,.label{display:inline-block;padding:4px 10px;background:#e4f5ec;color:#056342;border-radius:5px;line-height:1.5}.label-success{background:#fff3dc;color:#764806}
+.job-loc,.venue,.authors{color:#536461;font-size:15px}.pub-item,.job{padding:23px 0;border-color:var(--line)}.pub-info h4{margin-top:0;font-size:19px}
+.pub-info a,.card a,.source-link a{text-decoration:underline;text-underline-offset:4px}
+.gallery-grid{margin-top:0}.gallery-item .overlay,.gallery-item:hover .overlay{background:linear-gradient(transparent,#0b1719dc);height:76px}.gallery-item .text{top:auto;bottom:12px;left:14px;transform:none;width:90%;font-size:14px;text-transform:none;text-align:left}
+:focus-visible{outline:3px solid #c98512;outline-offset:3px}
+.mobile-name{display:none}
+@media(min-width:992px) and (max-height:800px){#profile{padding:17px 8px}.avatar{width:76px;height:76px;margin-bottom:10px}#navigation li a{padding-block:10px}}
+@media(max-width:991px){
+#main{padding:86px 5vw 32px}.mobile-name{display:flex;position:fixed;inset:0 0 auto;height:62px;align-items:center;justify-content:flex-end;background:#192224;color:white;padding-right:5vw;font-size:16px;font-weight:600;z-index:800}
+.mobilemenu{top:9px;color:white;background:#263b38;border-color:#517069;box-shadow:none;font-size:15px}
+#profile{padding:60px 10px 14px}.avatar{width:72px;height:72px;margin-bottom:9px}#navigation li a{padding:10px 18px}
+.pageheader{margin-bottom:20px;padding-bottom:14px}
+#biography .row{display:grid;grid-template-columns:32% 68%;margin:0 -10px}#biography .row>div{padding:0 10px;min-width:0}
+.content-box{padding:22px}.interest-card{height:auto;margin-top:12px}
+}
+@media(max-width:700px){
+#biography .row{display:block;margin:0}#biography .row>div{padding:0}
+#biography .text-center{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+.bio-photo-container{width:36%;flex-shrink:0}.bio-photo{max-height:220px}.photo-caption{display:none}
+.info-box{background:none;border:0;box-shadow:none;padding:0;margin:0}.info-list li{font-size:13px;line-height:1.4;padding:5px 0}.info-box h4{margin-bottom:3px}
+.cards,.skill-grid{grid-template-columns:1fr}.content-box,.card,.contact-card{padding:16px}.actions .action{flex:1;padding:9px!important;white-space:nowrap}
+#main .lead-text{font-size:24px}.pageheader .title{font-size:23px}.pub-info h4{font-size:17px}
+}
+@media(max-width:360px){.actions{flex-direction:column}.mobile-name{font-size:14px}}
+.avatar img{transform-origin:68% 4%}
+.pageheader .title{line-height:1.2}.kicker{margin-top:0}#main .lead-text{margin-top:0}.photo-caption{text-align:center}
+@media(min-width:992px){.row{margin-inline:-17px}.row>div{padding-inline:17px;min-width:0}}
+#main .row>div{box-sizing:border-box}
 </style></head>
 
 <body>
     <div id="wrapper">
-        <button class="mobilemenu" id="mobile-trigger" aria-controls="sidebar" aria-expanded="false">☰ Menu</button><div id="shade" hidden></div>
+        <div class="mobile-name">Md Kibria Saroare</div><button class="mobilemenu" id="mobile-trigger" aria-controls="sidebar" aria-expanded="false">☰ Menu</button><div id="shade" hidden></div>
         
         <div id="sidebar" role="navigation" aria-label="Portfolio">
             <div id="profile">
-                <img src="biography-2026.jpeg" alt="Md Kibria Saroare" class="profile-img">
+                <span class="avatar"><img src="biography-2026.jpeg" alt="Md Kibria Saroare" class="profile-img"></span>
                 <div class="title">
                     <h2>Md Kibria Saroare</h2>
                     <h3>Graduate Research Assistant</h3>
@@ -42,19 +101,19 @@ footer{margin-top:32px;color:#596260;font-size:13px}#shade{position:fixed;inset:
             </div>
             
             <ul id="navigation">
-                <li><a href="#biography" class="nav-link active" data-target="biography"><i class="fa fa-user"></i> Biography</a></li>
-                <li><a href="#research" class="nav-link" data-target="research"><i class="fa fa-lightbulb-o"></i> Research Interests</a></li>
-                <li><a href="#experience" class="nav-link" data-target="experience"><i class="fa fa-briefcase"></i> Experience</a></li>
-                <li><a href="#publications" class="nav-link" data-target="publications"><i class="fa fa-book"></i> Publications</a></li>
-                <li><a href="#achievements" class="nav-link"><i class="fa fa-trophy"></i> Awards &amp; Service</a></li><li><a href="#gallery" class="nav-link" data-target="gallery"><i class="fa fa-camera"></i> Gallery</a></li>
-                <li><a href="#contact" class="nav-link" data-target="contact"><i class="fa fa-envelope"></i> Contact</a></li>
-                <li class="external"><a href="Resume_Electrical_Md_Kibria_Saroare.pdf" target="_blank"><i class="fa fa-download"></i> Download CV</a></li>
+                <li><a href="#biography" class="nav-link active" data-target="biography"><i aria-hidden="true" class="fa fa-user"></i> Biography</a></li>
+                <li><a href="#research" class="nav-link" data-target="research"><i aria-hidden="true" class="fa fa-lightbulb-o"></i> Research Interests</a></li>
+                <li><a href="#experience" class="nav-link" data-target="experience"><i aria-hidden="true" class="fa fa-briefcase"></i> Experience</a></li>
+                <li><a href="#publications" class="nav-link" data-target="publications"><i aria-hidden="true" class="fa fa-book"></i> Publications</a></li>
+                <li><a href="#achievements" class="nav-link"><i aria-hidden="true" class="fa fa-trophy"></i> Awards &amp; Service</a></li><li><a href="#gallery" class="nav-link" data-target="gallery"><i aria-hidden="true" class="fa fa-camera"></i> Gallery</a></li>
+                <li><a href="#contact" class="nav-link" data-target="contact"><i aria-hidden="true" class="fa fa-envelope"></i> Contact</a></li>
+                <li class="external"><a href="Resume_Electrical_Md_Kibria_Saroare.pdf" target="_blank"><i aria-hidden="true" class="fa fa-download"></i> Download CV</a></li>
             </ul>
 
-           <div class="social-icons"><a href="https://github.com/KIBRIA-SAROARE" aria-label="GitHub"><i class="fa fa-github"></i></a>
-    <a href="https://www.linkedin.com/in/md-kibria-saroare-6031a8181/" target="_blank" aria-label="linkedin"><i class="fa fa-linkedin"></i></a>
-    <a href="https://scholar.google.com/citations?user=NY2FEBgAAAAJ&hl=en" target="_blank" aria-label="Google Scholar"><i class="fa fa-graduation-cap"></i></a>
-    <a href="mailto:msa078@latech.edu" aria-label="envelope"><i class="fa fa-envelope"></i></a>
+           <div class="social-icons"><a href="https://github.com/KIBRIA-SAROARE" aria-label="GitHub"><i aria-hidden="true" class="fa fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/md-kibria-saroare-6031a8181/" target="_blank" aria-label="linkedin"><i aria-hidden="true" class="fa fa-linkedin"></i></a>
+    <a href="https://scholar.google.com/citations?user=NY2FEBgAAAAJ&hl=en" target="_blank" aria-label="Google Scholar"><i aria-hidden="true" class="fa fa-graduation-cap"></i></a>
+    <a href="mailto:msa078@latech.edu" aria-label="envelope"><i aria-hidden="true" class="fa fa-envelope"></i></a>
 </div>
         </div>
 
@@ -84,8 +143,8 @@ footer{margin-top:32px;color:#596260;font-size:13px}#shade{position:fixed;inset:
                     </div>
                     
                     <div class="col-md-8">
-                        <h3>About Me</h3>
-<p class="lead-text">I study how AI data centers interact with the power grid.</p><p class="bio-text">I am pursuing a Ph.D. in Engineering at Louisiana Tech University, where I study power systems under the supervision of Dr. Md Rubel Ahmed.</p><p class="bio-text">Before entering graduate research, I spent over eight years in power generation at Ashuganj Power Station Company Ltd., a 1,690 MW utility. My experience in electrical maintenance, protection, troubleshooting, and safe plant operation informs my work on resilient power systems and AI data center integration.</p><p class="bio-text">I hold a bachelor’s degree in Electrical Engineering from Khulna University of Engineering & Technology.</p><p>My research combines grid monitoring, FPGA-based event detection, and models of how data centers switch between utility power, batteries, and backup generation.</p><div class="timeline-section">
+                        <h3 class="kicker">About Me</h3>
+<p class="lead-text">I study how AI data centers interact with the power grid.</p><p class="bio-text">I am pursuing a Ph.D. in Engineering at Louisiana Tech University, where I study power systems under the supervision of Dr. Md Rubel Ahmed.</p><p class="bio-text">Before entering graduate research, I spent over eight years in power generation at Ashuganj Power Station Company Ltd., a 1,690 MW utility. My experience in electrical maintenance, protection, troubleshooting, and safe plant operation informs my work on resilient power systems and AI data center integration.</p><p class="bio-text">I hold a bachelor’s degree in Electrical Engineering from Khulna University of Engineering & Technology.</p><p>My research combines grid monitoring, FPGA-based event detection, and models of how data centers switch between utility power, batteries, and backup generation.</p><div class="actions"><a class="action primary" href="#research">View research <span aria-hidden="true">→</span></a><a class="action" href="Resume_Electrical_Md_Kibria_Saroare.pdf"><i aria-hidden="true" class="fa fa-download"></i> Résumé</a></div><div class="timeline-section">
                             <h3>Timeline of Events</h3>
                             <ul class="timeline-list"><li><span class="date">May 2026</span><div class="event"><strong>Scholarships:</strong> Received the College of Engineering and Science Doctoral Tuition, Lvov Professorship, and Tech’s Best scholarships at Louisiana Tech University.</div></li>
                                 <li>
@@ -154,7 +213,7 @@ footer{margin-top:32px;color:#596260;font-size:13px}#shade{position:fixed;inset:
                     <div class="row" style="margin-top: 30px;">
                         <div class="col-md-6">
                             <div class="interest-card">
-                                <i class="fa fa-bolt"></i>
+                                <i aria-hidden="true" class="fa fa-bolt"></i>
                                 <h4>Research Areas</h4>
                                 <ul>
                                     <li>Smart Grid Monitoring & Resilience</li>
@@ -168,7 +227,7 @@ footer{margin-top:32px;color:#596260;font-size:13px}#shade{position:fixed;inset:
                         </div>
                         <div class="col-md-6">
                             <div class="interest-card">
-                                <i class="fa fa-cogs"></i>
+                                <i aria-hidden="true" class="fa fa-cogs"></i>
                                 <h4>Technical Expertise</h4>
                                 <ul>
                                     <li><strong>Simulation:</strong> MATLAB/Simulink (R2023b/25b), ETAP, PSCAD, DIgSILENT.</li>
@@ -296,9 +355,10 @@ function show(){
  a.classList.toggle('active',active);
  if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
+ document.title=page.querySelector('h2').textContent+' | Md Kibria Saroare';
  page.tabIndex=-1;page.focus({preventScroll:true});window.scrollTo(0,0);
 }
-side.addEventListener('click',e=>{const link=e.target.closest('.nav-link');if(link){e.preventDefault();if(location.hash!==link.hash)history.pushState(null,'',link.hash);show()}});
+document.addEventListener('click',e=>{const link=e.target.closest('.nav-link,.actions a[href="#research"]');if(link){e.preventDefault();if(location.hash!==link.hash)history.pushState(null,'',link.hash);show()}});
 window.addEventListener('hashchange',show);
 show();
 </script></body></html>
