@@ -94,7 +94,9 @@ body{background:#f5f8f7;color:#40504f;font:16px/1.68 Roboto,"Segoe UI",Arial,san
 #research .card a{display:inline;padding:0;margin:0}
 #research .card li{margin-bottom:10px}
 @media(max-width:1150px){#research .cards{grid-template-columns:1fr}}
-</style></head>
+#profile .title h1{font-size:20px;font-weight:700;margin:0;letter-spacing:.5px;line-height:1.1}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://kibria-saroare.github.io/","mainEntity":{"@type":"Person","name":"Md Kibria Saroare","url":"https://kibria-saroare.github.io/","image":"https://kibria-saroare.github.io/biography-2026.jpeg","jobTitle":"Graduate Research Assistant","affiliation":{"@type":"CollegeOrUniversity","name":"Louisiana Tech University"},"sameAs":["https://github.com/KIBRIA-SAROARE","https://scholar.google.com/citations?user=NY2FEBgAAAAJ","https://www.linkedin.com/in/md-kibria-saroare-6031a8181/"]}}</script></head>
 
 <body>
     <div id="wrapper">
@@ -104,7 +106,7 @@ body{background:#f5f8f7;color:#40504f;font:16px/1.68 Roboto,"Segoe UI",Arial,san
             <div id="profile">
                 <span class="avatar"><img src="biography-2026.jpeg" alt="Md Kibria Saroare" class="profile-img"></span>
                 <div class="title">
-                    <h2>Md Kibria Saroare</h2>
+                    <h1>Md Kibria Saroare</h1>
                     <h3>Graduate Research Assistant</h3>
                     <h4>Louisiana Tech University</h4>
                 </div>
@@ -353,7 +355,7 @@ function show(){
  a.classList.toggle('active',active);
  if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- document.title=page.querySelector('h2').textContent+' | Md Kibria Saroare';
+ document.title=page.id==='biography'?'Md Kibria Saroare | Electrical Engineer & Ph.D. Researcher':page.querySelector('h2').textContent+' | Md Kibria Saroare';
  page.tabIndex=-1;page.focus({preventScroll:true});window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const link=e.target.closest('.nav-link,.actions a[href="#research"]');if(link){e.preventDefault();if(location.hash!==link.hash)history.pushState(null,'',link.hash);show()}});
